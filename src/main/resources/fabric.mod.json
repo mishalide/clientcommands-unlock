@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "ccunlock",
+  "version": "${version}",
+  "name": "Clientcommands Unlock",
+  "description": "Removes clientcommands' server opt-in requirement by cancelling ClientCommandHelper.requirePrivileges via a Mixin, as its author suggests in the source.",
+  "license": "LGPL-3.0-or-later",
+  "environment": "client",
+  "mixins": [
+    "ccunlock.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "26.3",
+    "clientcommands": ">=2.16.4"
+  }
+}

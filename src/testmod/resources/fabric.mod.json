@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "ccunlock_test",
+  "version": "0",
+  "name": "ccunlock test harness",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["ccunlock.test.TestHarness"]
+  },
+  "depends": {
+    "fabric-api": "*",
+    "clientcommands": "*"
+  }
+}

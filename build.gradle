@@ -1,0 +1,63 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	// No compile dependency on clientcommands: the mixin targets it by name (@Pseudo).
+}
+
+processResources {
+	inputs.property "version", project.version
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+// ---- In-game test harness (not part of the release jar) ----
+// Run with: ./gradlew runTestClient   (needs a vanilla server on localhost:25599 and clientcommands in run/mods)
+sourceSets {
+	testmod {
+		compileClasspath += main.compileClasspath + main.output
+		runtimeClasspath += main.runtimeClasspath + main.output
+	}
+}
+
+dependencies {
+	testmodImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+loom {
+	mods {
+		ccunlock {
+			sourceSet sourceSets.main
+		}
+		ccunlock_test {
+			sourceSet sourceSets.testmod
+		}
+	}
+	runs {
+		testClient {
+			client()
+			name = "Test Client"
+			source sourceSets.testmod
+		}
+	}
+}
