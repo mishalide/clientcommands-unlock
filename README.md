@@ -1,5 +1,11 @@
 # clientcommands-unlock
 
+![Minecraft](https://img.shields.io/badge/Minecraft-26.3-62B47A?logo=minecraft&logoColor=white)
+![Fabric](https://img.shields.io/badge/Fabric-mod-DBD0B4)
+![Requires clientcommands](https://img.shields.io/badge/requires-clientcommands%202.16.4%2B-blue)
+![GitHub release](https://img.shields.io/github/v/release/mishalide/clientcommands-unlock)
+
+
 A small Fabric addon for [clientcommands](https://github.com/Earthcomputer/clientcommands) that removes the server opt-in requirement added in clientcommands 2.15.
 
 Normally these commands only work if the server has clientcommands installed or you're opped:
@@ -40,3 +46,5 @@ LGPL-3.0-or-later
 ## AI Usage
 
 This mod was written with help from Claude (Anthropic). I reviewed the code and tested it in-game. This page is written by yours truly.
+
+![Made with Claude](https://img.shields.io/badge/made%20with-Claude-D97757?logo=claude&logoColor=white)
